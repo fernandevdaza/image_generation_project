@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spark Image Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">DGX Spark + ComfyUI</p>
+            <h1>Spark Image Studio</h1>
+          </div>
+          <div class="health" id="healthStatus">
+            <span class="health-dot"></span>
+            <span>Checking backend</span>
+          </div>
+        </header>
+
+        <section class="editor-grid">
+          <form class="control-panel" id="generationForm">
+            <div class="field-group">
+              <label for="imageInput">Input photo</label>
+              <label class="dropzone" id="dropzone">
+                <input id="imageInput" name="image" type="file" accept="image/*" required />
+                <span class="dropzone-title">Drop an image or choose a file</span>
+                <span class="dropzone-subtitle">PNG, JPG, WEBP. Keep it under the backend upload limit.</span>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <label for="promptInput">Prompt</label>
+              <textarea
+                id="promptInput"
+                name="prompt"
+                rows="7"
+                required
+                placeholder="Change the background to a futuristic spacecraft control room. Keep the face and expression recognizable. Photorealistic, cinematic lighting."
+              ></textarea>
+            </div>
+
+            <div class="field-group compact">
+              <label>Preset</label>
+              <div class="segmented" id="presetButtons">
+                <button type="button" data-preset="cinematic" class="active">Cinematic</button>
+                <button type="button" data-preset="product">Product</button>
+                <button type="button" data-preset="editorial">Editorial</button>
+              </div>
+            </div>
+
+            <details class="advanced">
+              <summary>Advanced controls</summary>
+              <div class="advanced-grid">
+                <label>
+                  Strength
+                  <input name="strength" type="number" min="0" max="1" step="0.05" value="0.75" />
+                </label>
+                <label>
+                  Steps
+                  <input name="steps" type="number" min="1" max="80" step="1" value="28" />
+                </label>
+                <label>
+                  CFG
+                  <input name="cfg" type="number" min="0" max="20" step="0.5" value="4.5" />
+                </label>
+                <label>
+                  Seed
+                  <input name="seed" type="number" min="1" step="1" placeholder="Random" />
+                </label>
+                <label>
+                  Width
+                  <input name="width" type="number" min="256" max="2048" step="64" value="1024" />
+                </label>
+                <label>
+                  Height
+                  <input name="height" type="number" min="256" max="2048" step="64" value="1024" />
+                </label>
+              </div>
+              <label class="negative-label">
+                Negative prompt
+                <textarea
+                  name="negativePrompt"
+                  rows="3"
+                  placeholder="distorted face, changed identity, blurry, low quality, watermark, text"
+                ></textarea>
+              </label>
+            </details>
+
+            <button class="primary-action" id="generateButton" type="submit">
+              <span>Generate</span>
+            </button>
+          </form>
+
+          <section class="preview-panel">
+            <div class="preview-toolbar">
+              <div>
+                <p class="eyebrow">Before / After</p>
+                <h2>Result</h2>
+              </div>
+              <a class="download-link disabled" id="downloadLink" href="#" download>Download</a>
+            </div>
+
+            <div class="comparison">
+              <figure>
+                <img id="inputPreview" alt="Input preview" />
+                <figcaption>Input</figcaption>
+              </figure>
+              <figure>
+                <div class="output-placeholder" id="outputPlaceholder">
+                  <span>No result yet</span>
+                </div>
+                <img id="outputPreview" alt="Generated result" />
+                <figcaption>Output</figcaption>
+              </figure>
+            </div>
+
+            <div class="job-status" id="jobStatus">
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <p id="statusText">Upload a photo and write a prompt.</p>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
